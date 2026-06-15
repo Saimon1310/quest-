@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Музыкальная культура 5-8 кл | Викторина со слушанием</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e2a3a 0%, #0f1a24 100%);
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.97);
+            border-radius: 72px 72px 64px 64px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+
+        .game-header {
+            background: linear-gradient(135deg, #3b5e3b, #1f3a24);
+            padding: 20px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 5px solid #ffcd7e;
+        }
+
+        .title-area h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #f9e7c2;
+            text-shadow: 2px 2px 0 #2c4b2a;
+        }
+
+        .title-area p {
+            color: #e0d4b0;
+            font-size: 0.85rem;
+        }
+
+        .score-box {
+            background: #010e0bcc;
+            backdrop-filter: blur(6px);
+            border-radius: 60px;
+            padding: 8px 24px;
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #ffdfa5;
+        }
+
+        .score-value {
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1;
+            color: #f5c542;
+        }
+
+        .question-tracker {
+            background: #2f2a1f;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #ffecb3;
+        }
+
+        .quiz-main {
+            padding: 32px 30px 40px;
+        }
+
+        /* Стили для аудиоплеера */
+        .custom-player {
+            background: linear-gradient(135deg, #2c3e2b, #1e3a1e);
+            border-radius: 60px;
+            padding: 20px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .player-btn {
+            background: #f5c542;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            color: #2a3b2c;
+        }
+
+        .player-btn:hover {
+            background: #ffda7c;
+            transform: scale(1.05);
+        }
+
+        .player-btn:active {
+            transform: scale(0.95);
+        }
+
+        .time-info {
+            color: #f9e7c2;
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.4);
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #f5c542;
+            transition: width 0.1s linear;
+            border-radius: 10px;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 12px;
+            border-radius: 40px;
+        }
+
+        .volume-icon {
+            color: #f9e7c2;
+            font-size: 1.2rem;
+        }
+
+        .volume-slider {
+            width: 80px;
+            cursor: pointer;
+            accent-color: #f5c542;
+        }
+
+        .track-name {
+            text-align: center;
+            margin-top: 12px;
+            color: #ffecb3;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #2a3b2c;
+            margin: 25px 0 15px;
+            background: #fef3dd;
+            padding: 12px 24px;
+            border-radius: 60px;
+            display: inline-block;
+            border-left: 12px solid #e6b422;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 30px 0 25px;
+        }
+
+        .option-btn {
+            background: #f2eee7;
+            border: 2px solid #cfc3ab;
+            border-radius: 100px;
+            padding: 14px 24px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: #cdb891;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ffe6b3;
+            border-color: #ca9622;
+        }
+
+        .option-btn:disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .correct-feedback {
+            background: #2f6b3e;
+            color: white;
+            border-color: #1e4a2a;
+        }
+
+        .wrong-feedback {
+            background: #aa4c4c;
+            color: white;
+        }
+
+        .next-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .next-btn {
+            background: #3a6741;
+            border: none;
+            padding: 12px 36px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+        }
+
+        .next-btn:disabled {
+            background: #9b9b82;
+            cursor: not-allowed;
+        }
+
+        .result-message {
+            margin-top: 18px;
+            background: #ece3d0;
+            border-radius: 36px;
+            padding: 14px 20px;
+            text-align: center;
+        }
+
+        .restart-btn {
+            background: #ec9a3c;
+            border: none;
+            padding: 12px 28px;
+            font-weight: bold;
+            border-radius: 48px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            background: #e2cfaa;
+            padding: 12px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .game-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .player-controls {
+                gap: 12px;
+            }
+            .player-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 1.4rem;
+            }
+            .volume-control {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container" id="musicQuizApp">
+    <div class="game-header">
+        <div class="title-area">
+            <h1>🎵 Музыкальный детектив</h1>
+            <p>5–8 класс | Слушай примеры → угадывай стиль</p>
+        </div>
+        <div class="score-box">
+            <div class="score-label">🏆 БАЛЛЫ</div>
+            <div class="score-value" id="scoreDisplay">0</div>
+        </div>
+        <div class="question-tracker" id="progressText">Вопрос 1 / 8</div>
+    </div>
+    <div class="quiz-main" id="quizContent">
+        <div id="dynamicArea">Загрузка...</div>
+    </div>
+    <footer>🎧 Используй плеер: play/pause, перемотка, регулировка громкости → выбери стиль. Каждый верный ответ +10 баллов!</footer>
+</div>
+
+<script>
+    // Вопросы с использованием MP3-файлов (все 8 стилей)
+    const QUESTIONS = [
+        {
+            text: "Какой музыкальный стиль представлен в этом примере?",
+            audioFile: "Classic.mp3",
+            styleName: "Классическая музыка",
+            options: ["Классическая музыка", "Джаз", "Рок", "Электронная"],
+            correct: 0,
+            explanation: "Звучат струнные и деревянные духовые — характерные тембры симфонического оркестра."
+        },
+        {
+            text: "Определите стиль этого фрагмента:",
+            audioFile: "Jazz.mp3",
+            styleName: "Джаз",
+            options: ["Блюз", "Классика", "Джаз", "Соул"],
+            correct: 2,
+            explanation: "Свинговый ритм, синкопированные акценты и импровизационная манера — это джаз."
+        },
+        {
+            text: "Какой стиль представлен здесь?",
+            audioFile: "Electronic.mp3",
+            styleName: "Электронная музыка",
+            options: ["Кантри", "Электронная", "Фолк", "Рэгги"],
+            correct: 1,
+            explanation: "Синтезированные звуки, повторяющийся бит и эффекты — электронная музыка."
+        },
+        {
+            text: "К какому направлению относится этот пример?",
+            audioFile: "Rock_opera.mp3",
+            styleName: "Рок-опера",
+            options: ["Рок-опера", "Метал", "Поп", "Классика"],
+            correct: 0,
+            explanation: "Сочетание рок-инструментов с оркестровыми и театральными элементами — характерная черта рок-оперы."
+        },
+        {
+            text: "Угадай стиль этого музыкального фрагмента:",
+            audioFile: "Bluz.mp3",
+            styleName: "Блюз",
+            options: ["Блюз", "Рок-н-ролл", "Кантри", "Панк"],
+            correct: 0,
+            explanation: "Характерные блюзовые ноты, протяжные интонации и грув — это блюз."
+        },
+        {
+            text: "Какой жанр иллюстрирует этот отрывок?",
+            audioFile: "Cantry.mp3",
+            styleName: "Кантри",
+            options: ["Блюз", "Джаз", "Кантри", "Фанк"],
+            correct: 2,
+            explanation: "Акустическая гитара, слайд-гитара и повествовательная манера — типичное кантри."
+        },
+        {
+            text: "Какой стиль вы слышите?",
+            audioFile: "Soul.mp3",
+            styleName: "Соул",
+            options: ["Хип-хоп", "Соул", "Рэгги", "Техно"],
+            correct: 1,
+            explanation: "Эмоциональный вокал, ритм-энд-блюзовые гармонии и духовые — это соул-музыка."
+        },
+        {
+            text: "К какому стилю относится этот пример?",
+            audioFile: "Raggy.mp3",
+            styleName: "Рэгги",
+            options: ["Рэгги", "Фонк", "Рок", "Джаз"],
+            correct: 0,
+            explanation: "Характерный «ленивый» ритм с акцентом на слабую долю — отличительная черта рэгги."
+        }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let selectedOptionIndex = null;
+    let totalQuestions = QUESTIONS.length;
+    let currentAudio = null;
+    let isPlaying = false;
+
+    const dynamicArea = document.getElementById('dynamicArea');
+    const scoreDisplaySpan = document.getElementById('scoreDisplay');
+    const progressSpan = document.getElementById('progressText');
+
+    function updateStatsUI() {
+        scoreDisplaySpan.innerText = score;
+        progressSpan.innerText = `Вопрос ${currentIndex+1} / ${totalQuestions}`;
+    }
+
+    // Обновление времени и прогресс-бара
+    function updateProgress() {
+        if (currentAudio && !isNaN(currentAudio.duration)) {
+            const percent = (currentAudio.currentTime / currentAudio.duration) * 100;
+            const fill = document.querySelector('.progress-fill');
+            if (fill) fill.style.width = percent + '%';
+            
+            const currentTimeElem = document.getElementById('currentTime');
+            const durationElem = document.getElementById('duration');
+            if (currentTimeElem && durationElem) {
+                const currentMin = Math.floor(currentAudio.currentTime / 60);
+                const currentSec = Math.floor(currentAudio.currentTime % 60);
+                const durMin = Math.floor(currentAudio.duration / 60);
+                const durSec = Math.floor(currentAudio.duration % 60);
+                currentTimeElem.textContent = `${currentMin}:${currentSec.toString().padStart(2,'0')}`;
+                durationElem.textContent = `${durMin}:${durSec.toString().padStart(2,'0')}`;
+            }
+        }
+    }
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function setupPlayer() {
+        if (!currentAudio) return;
+        
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const progressContainer = document.getElementById('progressContainer');
+        const volumeSlider = document.getElementById('volumeSlider');
+        
+        if (playPauseBtn) {
+            playPauseBtn.onclick = () => {
+                if (currentAudio.paused) {
+                    currentAudio.play().catch(e => console.warn(e));
+                    playPauseBtn.textContent = '⏸';
+                    isPlaying = true;
+                } else {
+                    currentAudio.pause();
+                    playPauseBtn.textContent = '▶';
+                    isPlaying = false;
+                }
+            };
+        }
+        
+        if (progressContainer) {
+            progressContainer.onclick = (e) => {
+                if (currentAudio.duration) {
+                    const rect = progressContainer.getBoundingClientRect();
+                    const percent = (e.clientX - rect.left) / rect.width;
+                    currentAudio.currentTime = percent * currentAudio.duration;
+                }
+            };
+        }
+        
+        if (volumeSlider) {
+            volumeSlider.oninput = (e) => {
+                if (currentAudio) currentAudio.volume = e.target.value;
+            };
+            currentAudio.volume = 0.7;
+            volumeSlider.value = 0.7;
+        }
+        
+        currentAudio.ontimeupdate = () => {
+            updateProgress();
+            const currentTimeSpan = document.getElementById('currentTime');
+            if (currentTimeSpan && currentAudio) {
+                currentTimeSpan.textContent = formatTime(currentAudio.currentTime);
+            }
+        };
+        
+        currentAudio.onloadedmetadata = () => {
+            const durationSpan = document.getElementById('duration');
+            if (durationSpan && currentAudio) {
+                durationSpan.textContent = formatTime(currentAudio.duration);
+            }
+            updateProgress();
+        };
+        
+        currentAudio.onended = () => {
+            const playPauseBtnElem = document.getElementById('playPauseBtn');
+            if (playPauseBtnElem) playPauseBtnElem.textContent = '▶';
+            isPlaying = false;
+        };
+    }
+
+    function stopCurrentAudio() {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+        }
+        isPlaying = false;
+    }
+
+    function playCurrentAudio() {
+        stopCurrentAudio();
+        const audioFile = QUESTIONS[currentIndex].audioFile;
+        currentAudio = new Audio(audioFile);
+        currentAudio.play().catch(e => console.warn("Ошибка воспроизведения:", e));
+        isPlaying = true;
+        setupPlayer();
+        
+        // Обновить кнопку play/pause после создания
+        setTimeout(() => {
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            if (playPauseBtn && currentAudio && !currentAudio.paused) {
+                playPauseBtn.textContent = '⏸';
+            }
+        }, 100);
+    }
+
+    function renderCurrentQuestion() {
+        const q = QUESTIONS[currentIndex];
+        let html = `
+            <div class="custom-player">
+                <div class="player-controls">
+                    <button class="player-btn" id="playPauseBtn">▶</button>
+                    <div class="time-info">
+                        <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                    </div>
+                    <div class="progress-bar-container" id="progressContainer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width:0%"></div>
+                        </div>
+                    </div>
+                    <div class="volume-control">
+                        <span class="volume-icon">🔊</span>
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.01" class="volume-slider">
+                    </div>
+                </div>
+            </div>
+            <div class="question-text">${q.text}</div>
+            <div class="options-grid" id="optionsGrid">
+        `;
+        
+        q.options.forEach((opt, idx) => {
+            let disabledAttr = answered ? 'disabled' : '';
+            let additionalClass = '';
+            if (answered) {
+                if (idx === q.correct) additionalClass = 'correct-feedback';
+                else if (idx === selectedOptionIndex && idx !== q.correct) additionalClass = 'wrong-feedback';
+            }
+            const prefixLetter = String.fromCharCode(65+idx);
+            html += `<button class="option-btn ${additionalClass}" data-opt-index="${idx}" ${disabledAttr}>
+                        <span class="option-prefix">${prefixLetter}</span>
+                        <span>${escapeHtml(opt)}</span>
+                    </button>`;
+        });
+        
+        html += `</div><div class="next-area"><button id="nextBtn" class="next-btn" ${!answered ? 'disabled' : ''}>➡ Следующий вопрос</button></div>`;
+        
+        if (answered) {
+            const isCorrect = (selectedOptionIndex === q.correct);
+            const feedbackText = isCorrect ? `✅ Верно! +10 баллов. ${q.explanation}` : `❌ Неверно. Правильный ответ: ${q.options[q.correct]}. ${q.explanation}`;
+            html += `<div class="result-message">${feedbackText}</div>`;
+        } else {
+            html += `<div class="result-message">🎼 Используй плеер (▶ play/⏸ pause, перемотка, громкость) → выбери один из вариантов.</div>`;
+        }
+        
+        dynamicArea.innerHTML = html;
+        
+        // Если уже есть аудио для этого вопроса, восстанавливаем его или даем возможность начать
+        if (currentAudio && currentAudio.src.includes(q.audioFile)) {
+            setupPlayer();
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            if (playPauseBtn && !currentAudio.paused) playPauseBtn.textContent = '⏸';
+            else if (playPauseBtn && currentAudio.paused) playPauseBtn.textContent = '▶';
+            updateProgress();
+        } else {
+            // Создаем аудио без автоматического воспроизведения (пользователь сам нажмет play)
+            if (currentAudio) {
+                currentAudio.pause();
+                currentAudio = null;
+            }
+            currentAudio = new Audio(q.audioFile);
+            setupPlayer();
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            if (playPauseBtn) {
+                playPauseBtn.onclick = () => {
+                    if (currentAudio.paused) {
+                        currentAudio.play().catch(e => console.warn(e));
+                        playPauseBtn.textContent = '⏸';
+                    } else {
+                        currentAudio.pause();
+                        playPauseBtn.textContent = '▶';
+                    }
+                };
+            }
+        }
+        
+        if (!answered) {
+            const optButtons = document.querySelectorAll('.option-btn');
+            optButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (answered) return;
+                    const idx = parseInt(btn.getAttribute('data-opt-index'));
+                    handleAnswer(idx);
+                });
+            });
+        }
+        
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (answered) goToNextQuestion();
+            });
+        }
+    }
+    
+    function handleAnswer(chosenIdx) {
+        if (answered) return;
+        const q = QUESTIONS[currentIndex];
+        if (chosenIdx === q.correct) {
+            score += 10;
+        }
+        answered = true;
+        selectedOptionIndex = chosenIdx;
+        updateStatsUI();
+        renderCurrentQuestion();
+    }
+    
+    function goToNextQuestion() {
+        if (!answered) return;
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+        }
+        if (currentIndex + 1 < totalQuestions) {
+            currentIndex++;
+            answered = false;
+            selectedOptionIndex = null;
+            renderCurrentQuestion();
+            updateStatsUI();
+        } else {
+            finishGame();
+        }
+    }
+    
+    function finishGame() {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+        }
+        const maxScore = totalQuestions * 10;
+        let message = '';
+        if (score === maxScore) message = '🎉 Браво! Ты настоящий знаток музыкальных стилей! Отличный слух! 🎉';
+        else if (score >= maxScore - 20) message = '🎶 Отлично! Ты хорошо различаешь стили, продолжай слушать музыку!';
+        else if (score >= maxScore/2) message = '📖 Неплохо! Переслушай примеры ещё раз — станешь экспертом.';
+        else message = '🎵 Хорошая попытка! Слушай больше разной музыки и возвращайся.';
+        
+        const finalHtml = `
+            <div style="text-align:center; padding: 30px;">
+                <div style="font-size:4rem;">🏆</div>
+                <h2>Игра завершена!</h2>
+                <div style="background:#e9dfc7; border-radius:48px; padding:20px; margin:20px;">
+                    <p style="font-size:2rem; font-weight:bold;">${score} / ${maxScore} баллов</p>
+                    <p style="font-size:1.1rem;">${message}</p>
+                </div>
+                <button class="restart-btn" id="restartGameBtn">🎼 Сыграть снова 🎼</button>
+            </div>
+        `;
+        dynamicArea.innerHTML = finalHtml;
+        const restart = document.getElementById('restartGameBtn');
+        if (restart) restart.addEventListener('click', () => resetGame());
+        progressSpan.innerText = `Финиш!`;
+    }
+    
+    function resetGame() {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio = null;
+        }
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        selectedOptionIndex = null;
+        updateStatsUI();
+        renderCurrentQuestion();
+    }
+    
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function init() {
+        updateStatsUI();
+        renderCurrentQuestion();
+    }
+    
+    init();
+</script>
+</body>
+</html>
